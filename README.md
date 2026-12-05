@@ -201,9 +201,9 @@ got root, start shell...
 2. 准备目录（**boot 目录里的 `.ta` 文件必须保留，否则 bootloader 不会被写入**）：
 
 ```
-pie-boot\
+pie-boot\\
 ├─ newflasher.exe
-└─ boot\
+└─ boot\\
    ├─ boot_delivery.xml
    ├─ bootloader_X_BOOT_MSM8998_LA2_0_P_114_*.sin（三个）
    └─ Lilac_Docomo_XBootConfig_MiscTA.ta
@@ -364,6 +364,57 @@ fastboot flash boot magisk_patched-xxxxx.img
 - LineageOS 官方（lilac 设备页）：`https://wiki.lineageos.org/devices/lilac/`
 - TWRP（lilac）：`https://dl.twrp.me/lilac/`
 - Magisk（topjohnwu）：`https://github.com/topjohnwu/Magisk`
+
+---
+
+## 8. 文件哈希自查表
+
+> 哈希仅对应下表列出的**确切版本**。换版本、换镜像后请重新计算核对，不要拿这张表去校验别的文件。
+
+**校验命令**
+
+Windows（CMD）：
+
+```
+certutil -hashfile 文件名 SHA256
+```
+
+Windows（PowerShell）：
+
+```
+Get-FileHash -Algorithm SHA256 文件名
+```
+
+Linux / macOS：
+
+```
+sha256sum 文件名
+# 官方 .sha256sum 文件可直接校验
+sha256sum -c lineage-21.0-20261119-microG-lilac.zip.sha256sum
+```
+
+**SHA256 表**
+
+| 文件 | 版本 / 用途（大小） | 来源 | SHA256 | 核对状态 |
+|---|---|---|---|---|
+| `SO-02K_47.1.F.1.105_1311-8845_R14B.ftf` | Oreo 降级包（2.57 GB） | archive.org | `5e3b0bbd2f4651793deb3c3b9f28653be90617eb70605c6532cfdb7dc9992840` | 本机计算 |
+| `SO-02K_47.2.B.5.38_1311-8845_R11C.ftf` | Pie，提供 P_114（2.73 GB） | archive.org | `57339f62aead1cf5b6cc69b003893ed9fc87e98e2b7b44f694d4321f4e22e01e` | 本机计算 |
+| `lineage-21.0-20261119-microG-lilac.zip` | LOS 21 microG ROM（1.02 GB） | download.lineage.microg.org | `42c86458c616539212b1c3e7b760c740b1765721da3794c98b7e2de864ac19ce` | 官方核对 ✓ |
+| `lineage-21.0-20261119-microG-lilac-boot.img` | LOS boot / Magisk 修补用（17.5 MB） | download.lineage.microg.org | `2ad7e3c0c5b017425c2a5472f60378b019b950ba8664807bed9bbe99717e273f` | 官方核对 ✓ |
+| `lineage-21.0-20261119-microG-lilac-recovery.img` | LOS recovery（27.9 MB） | download.lineage.microg.org | `97e3041bd9ba3e05c809f92ff505718a3af98f1625016cf2fa08f8b8d0259a96` | 官方核对 ✓ |
+| `twrp-3.7.0_9-0-lilac.img` | TWRP 3.7.0_9（33.6 MB） | dl.twrp.me | `b1a3793f1a004a696c7a0c05617e71e9573cc555ccb27d04f15b8e121aac7ec7` | 官方核对 ✓ |
+| `xperable-1.1.zip` | 解锁工具（2.05 MB） | GitHub j4nn/xperable | `ad17cc26425b5b730ab04e59bbbcaff8d912e58aebb8693bbaa1fa3c50787f38` | 本机计算 |
+| `xperable-blobs-xz1.zip` | LinuxLoader / xfl-o77（11.9 MB） | GitHub j4nn | `7b1b03a81e1639c8571e883518250e5bb414cf6f05e5e9798928fa15ac5bfee2` | 本机计算 |
+| `bindershell-v2.zip` | 临时 root（8.3 KB） | GitHub j4nn/renoshell | `4855c6e2967397bc57ec76037a1839c821ee8b2244bbbe8f0a5f85d68c6445b0` | 本机计算 |
+| `newflasher_v61.zip` | 线刷工具（3.73 MB） | XDA | `85e45ace06f91d5ccf3528be4df43632d894bcbe9284135b1e976006aa60f674` | 本机计算 |
+| `Magisk-v31.1.apk` | Root（10.2 MB） | GitHub topjohnwu/Magisk | `89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7` | 本机计算 |
+
+**核对状态说明**
+
+- **官方核对 ✓**：与官方发布的 `.sha256sum` / `.sha256` 文件逐字比对一致（LOS 三件、TWRP）。
+- **本机计算**：仅记录本机下载文件的哈希，未取得对应官方校验文件。它可用于确认你手上的文件与本文记录的是同一份（前提是你信任本文记录），不能单独证明文件来源可信。
+- FTF 的 archive.org 条目页面提供 MD5/SHA1 元数据，但 archive.org 未提供独立的 SHA256 文件，因此表中为“本机计算”。
+- GitHub 资产（xperable、blobs、bindershell、Magisk）与 XDA 的 newflasher 均未发布独立 SHA256 文件，表中为“本机计算”。
 
 ---
 
