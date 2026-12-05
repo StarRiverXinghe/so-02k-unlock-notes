@@ -201,9 +201,9 @@ got root, start shell...
 2. 准备目录（**boot 目录里的 `.ta` 文件必须保留，否则 bootloader 不会被写入**）：
 
 ```
-pie-boot\\
+pie-boot\
 ├─ newflasher.exe
-└─ boot\\
+└─ boot\
    ├─ boot_delivery.xml
    ├─ bootloader_X_BOOT_MSM8998_LA2_0_P_114_*.sin（三个）
    └─ Lilac_Docomo_XBootConfig_MiscTA.ta
